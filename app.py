@@ -828,6 +828,7 @@ def render_reviews_html(paper_id: str) -> str:
     cards = "<div style='display:flex; flex-direction:column; gap:22px;'>"
     for rv in reviews:
         stars = "★" * int(rv["rating"]) + "☆" * (5 - int(rv["rating"]))
+        comment_html = rv["comment"].replace("\n", "<br>")
         # Confidential peer-review receipt: hard rectangle, perforated left
         # margin with "punch holes", coral CONFIDENTIAL stamp + star rating.
         cards += f"""
@@ -864,7 +865,7 @@ def render_reviews_html(paper_id: str) -> str:
                 </div>
 
                 <div style="color:#1D44A1; font-family:'Spectral', Georgia, serif; font-size:1rem; line-height:1.8; font-weight:300; border-top:1px dashed #1D44A1; padding-top:14px;">
-                    {rv["comment"].replace("\n", "<br>")}
+                    {comment_html}
                 </div>
             </div>
         </div>
